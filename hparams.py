@@ -17,7 +17,7 @@ hparams = HParams(
     # input and softmax output are assumed.
     # **NOTE**: if you change the one of the two parameters below, you need to
     # re-run preprocessing before training.
-    input_type="raw",
+    input_type="mulaw",
     quantize_channels=65536,  # 65536 or 256
 
     # Audio:
@@ -117,8 +117,8 @@ hparams = HParams(
 
     # Save
     # per-step intervals
-    checkpoint_interval=100000,
-    train_eval_interval=100000,
+    checkpoint_interval=10000,
+    train_eval_interval=10000,
     # per-epoch interval
     test_eval_epoch_interval=50,
     save_optimizer_state=True,

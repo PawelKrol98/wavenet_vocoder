@@ -23,7 +23,7 @@ import os
 from os.path import dirname, join, basename, splitext, exists
 import torch
 import numpy as np
-from nnmnkwii import preprocessing as P
+import generic as P
 from tqdm import tqdm
 from scipy.io import wavfile
 from torch.utils import data as data_utils
@@ -34,7 +34,7 @@ from wavenet_vocoder.util import is_mulaw_quantize, is_mulaw, is_raw
 import audio
 from hparams import hparams
 from train import RawAudioDataSource, MelSpecDataSource, PyTorchDataset, _pad_2d
-from nnmnkwii.datasets import FileSourceDataset
+from fs import FileSourceDataset
 
 use_cuda = torch.cuda.is_available()
 device = torch.device("cuda" if use_cuda else "cpu")

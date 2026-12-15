@@ -4,7 +4,7 @@ import numpy as np
 import os
 import audio
 
-from nnmnkwii import preprocessing as P
+import generic as P
 from hparams import hparams
 from os.path import exists, basename, splitext
 import librosa

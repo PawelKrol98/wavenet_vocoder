@@ -3,7 +3,7 @@ import librosa.filters
 import numpy as np
 from hparams import hparams
 from scipy.io import wavfile
-from nnmnkwii import preprocessing as P
+import generic as P
 
 
 def low_cut_filter(x, fs, cutoff=70):

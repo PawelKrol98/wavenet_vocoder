@@ -243,6 +243,7 @@ class WaveNet(nn.Module):
 
         # Note: shape should be **(B x T x C)**, not (B x C x T) opposed to
         # batch forward due to linealized convolution
+        print("entry T:", T)
         if test_inputs is not None:
             if self.scalar_input:
                 if test_inputs.size(1) == 1:
@@ -272,7 +273,12 @@ class WaveNet(nn.Module):
         if c is not None:
             B = c.shape[0]
             if self.upsample_net is not None:
+                print(c.shape)
                 c = self.upsample_net(c)
+                print(c.shape)
+                print(T)
+                #c = to
+                print(c.shape)
                 assert c.size(-1) == T
             if c.size(-1) == T:
                 c = c.transpose(1, 2).contiguous()

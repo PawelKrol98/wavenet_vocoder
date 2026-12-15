@@ -13,7 +13,7 @@ import os
 from os.path import join, exists, basename, splitext
 from multiprocessing import cpu_count
 from tqdm import tqdm
-from nnmnkwii import preprocessing as P
+import generic as P
 import numpy as np
 import json
 from concurrent.futures import ProcessPoolExecutor

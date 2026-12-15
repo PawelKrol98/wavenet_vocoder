@@ -16,23 +16,26 @@ options:
     -h, --help               Show help message.
 """
 from docopt import docopt
-
+print("Start reading 1")
 import sys
 import os
 from os.path import dirname, join, basename, splitext
+print("Start reading 2")
 import torch
 import numpy as np
-from nnmnkwii import preprocessing as P
+print("Start reading 3")
+import generic as P
+print("Start reading 4")
 from tqdm import tqdm
 import librosa
-
+print("Start reading 5")
 from wavenet_vocoder.util import is_mulaw_quantize, is_mulaw, is_raw
 
 import audio
 from hparams import hparams
 
 from train import to_categorical
-
+print("finished reading")
 
 torch.set_num_threads(4)
 use_cuda = torch.cuda.is_available()
@@ -136,7 +139,7 @@ def wavegen(model, length=None, c=None, g=None, initial_value=None,
         Tc = c.shape[0]
         upsample_factor = audio.get_hop_size()
         # Overwrite length according to feature size
-        length = Tc * upsample_factor
+        length = Tc * upsample_factor -1024
         # (Tc, D) -> (Tc', D)
         # Repeat features before feeding it to the network
         if not hparams.upsample_conditional_features:
@@ -240,10 +243,12 @@ if __name__ == "__main__":
     dst_wav_path = join(dst_dir, "{}{}.wav".format(checkpoint_name, file_name_suffix))
 
     # DO generate
-    waveform = batch_wavegen(model, length, c=c, g=speaker_id, initial_value=initial_value, fast=True)
+    waveform = wavegen(model, length, c=c, g=speaker_id, initial_value=initial_value, fast=True)
 
     # save
-    librosa.output.write_wav(dst_wav_path, waveform, sr=hparams.sample_rate)
+    #librosa.output.write_wav(dst_wav_path, waveform, sr=hparams.sample_rate)
+    import soundfile as sf
+    sf.write(dst_wav_path, waveform, 22050)
 
     print("Finished! Check out {} for generated audio samples.".format(dst_dir))
     sys.exit(0)
